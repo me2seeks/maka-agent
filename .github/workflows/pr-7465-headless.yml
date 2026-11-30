@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: f10829bcc255a5041661c6b53f245477d34ab332
+          ref: acdd179af4aff82e6ce44464a043dea8a8943a93
           persist-credentials: false
       - uses: ./.github/actions/ci-setup
         with:
