@@ -1,0 +1,28 @@
+name: PR 7465 iOS headless
+
+on:
+  push:
+    branches: [ci/pr-7465-ios-headless]
+
+permissions:
+  contents: read
+
+jobs:
+  headless:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CARGO_INCREMENTAL: "0"
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_TEST_DEBUG: "0"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: f10829bcc255a5041661c6b53f245477d34ab332
+          persist-credentials: false
+      - uses: ./.github/actions/ci-setup
+        with:
+          role: root
+          dependencies: headless
+          javascript: "true"
+      - run: cargo test --locked -p maka-ios-shell --test ios_shell_behaviors chat_commands -- --nocapture
